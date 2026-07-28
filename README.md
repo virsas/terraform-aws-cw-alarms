@@ -18,7 +18,7 @@ Terraform module to provision an [AWS CloudWatch Log Metric Filter](https://docs
 
 ```hcl
 module "cw_alarm_unauthorized_api" {
-  source = "git::[https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v1.0](https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v1.0)"
+  source = "git::https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v1.1"
 
   name           = "unauthorized-api-calls"
   log_group_name = "/aws/cloudtrail/audit-logs"
@@ -32,7 +32,7 @@ module "cw_alarm_unauthorized_api" {
 
 ```hcl
 module "cw_alarm_root_login" {
-  source = "git::[https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v1.0](https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v1.0)"
+  source = "git::https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v1.1"
 
   name           = "root-account-usage"
   log_group_name = "/aws/cloudtrail/audit-logs"
@@ -53,11 +53,6 @@ module "cw_alarm_root_login" {
     "arn:aws:sns:us-east-1:123456789012:security-alerts-high"
   ]
 
-  tags = {
-    Environment = "production"
-    Compliance  = "CIS-AWS-1.4"
-    ManagedBy   = "terraform"
-  }
 }
 
 ```
@@ -103,7 +98,6 @@ module "cw_alarm_root_login" {
 |  [threshold](https://www.google.com/search?q=%23input_threshold) | The value against which the specified statistic is compared. | `number` | `1` | no |
 |  [statistic](https://www.google.com/search?q=%23input_statistic) | Statistic to apply to the alarm's associated metric (`SampleCount`, `Average`, `Sum`, `Minimum`, `Maximum`). | `string` | `"Sum"` | no |
 |  [treat_missing_data](https://www.google.com/search?q=%23input_treat_missing_data) | How the alarm handles missing data points (`missing`, `ignore`, `breaching`, `notBreaching`). | `string` | `"notBreaching"` | no |
-|  [tags](https://www.google.com/search?q=%23input_tags) | A map of custom tags to assign to the CloudWatch Metric Alarm resource. | `map(string)` | `{}` | no |
 
 ---
 
@@ -115,15 +109,6 @@ module "cw_alarm_root_login" {
 |  [alarm_id](https://www.google.com/search?q=%23output_alarm_id) | The ID / name of the CloudWatch metric alarm. |
 |  [metric_filter_id](https://www.google.com/search?q=%23output_metric_filter_id) | The ID of the CloudWatch log metric filter. |
 |  [tags_all](https://www.google.com/search?q=%23output_tags_all) | A map of tags assigned to the CloudWatch Metric Alarm resource, including default provider tags. |
-
----
-
-## Examples
-
-Example configurations can be found in the [`examples/`](https://www.google.com/search?q=./examples) directory:
-
-* [Basic Example](https://www.google.com/search?q=./examples/basic)
-* [Complete Example](https://www.google.com/search?q=./examples/complete)
 
 ---
 

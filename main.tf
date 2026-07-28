@@ -12,11 +12,11 @@ resource "aws_cloudwatch_log_metric_filter" "vss" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "vss" {
-  alarm_name          = var.name
-  alarm_actions       = var.sns_actions
+  alarm_name    = var.name
+  alarm_actions = var.sns_actions
 
-  metric_name         = aws_cloudwatch_log_metric_filter.vss.metric_transformation[0].name
-  namespace           = aws_cloudwatch_log_metric_filter.vss.metric_transformation[0].namespace
+  metric_name = aws_cloudwatch_log_metric_filter.vss.metric_transformation[0].name
+  namespace   = aws_cloudwatch_log_metric_filter.vss.metric_transformation[0].namespace
 
   comparison_operator = var.comparison_operator
   period              = var.period

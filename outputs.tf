@@ -1,4 +1,3 @@
-Terraform
 output "alarm_arn" {
   description = "The Amazon Resource Name (ARN) of the CloudWatch metric alarm."
   value       = aws_cloudwatch_metric_alarm.vss.arn

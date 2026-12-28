@@ -13,3 +13,7 @@
 
 - Support for AWS provider v6 (`>= 5.8, < 7.0`)
 - Fixed invalid outputs.tf
+
+## [v3.0] (2026-12-28)
+
+- Require AWS provider v6 (`>= 6.0, < 7.0`)

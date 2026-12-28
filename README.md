@@ -18,7 +18,7 @@ Terraform module to provision an [AWS CloudWatch Log Metric Filter](https://docs
 
 ```hcl
 module "cw_alarm_unauthorized_api" {
-  source = "git::https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v3.0"
 
   name           = "unauthorized-api-calls"
   log_group_name = "/aws/cloudtrail/audit-logs"
@@ -32,7 +32,7 @@ module "cw_alarm_unauthorized_api" {
 
 ```hcl
 module "cw_alarm_root_login" {
-  source = "git::https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-cw-alarms.git?ref=v3.0"
 
   name           = "root-account-usage"
   log_group_name = "/aws/cloudtrail/audit-logs"
@@ -64,13 +64,13 @@ module "cw_alarm_root_login" {
 | Name | Version |
 |------|------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0, < 7.0 |
 
 ## Resources
 
